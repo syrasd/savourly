@@ -35,7 +35,7 @@ $prefix = $isHome ? '' : url('index.php');
   <span><?= $activeLang === 'ur' ? 'سیورلی اے آئی' : 'Savourly AI' ?></span>
 </button>
 
-<aside class="chatbot-drawer" id="chatbotDrawer" aria-label="Savourly AI Assistant" data-endpoint="<?= e(url('api/chatbot.php')) ?>" data-csrf="<?= e(csrf_token()) ?>" data-lang="<?= e($activeLang) ?>">
+<aside class="chatbot-drawer" id="chatbotDrawer" aria-label="Savourly AI Assistant" data-endpoint="<?= e(url('api/chatbot.php')) ?>" data-csrf="<?= e($publicCsrf ?? csrf_token()) ?>" data-lang="<?= e($activeLang) ?>">
   <div class="chat-header">
     <div>
       <strong><?= $activeLang === 'ur' ? 'سیورلی اے آئی اسسٹنٹ' : 'Savourly AI Assistant' ?></strong>

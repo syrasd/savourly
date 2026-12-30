@@ -20,19 +20,6 @@ class SavourlyDbSessionHandler implements SessionHandlerInterface
     public function __construct(PDO $pdo)
     {
         $this->pdo = $pdo;
-        // Auto-create sessions table if migration hasn't been run yet
-        try {
-            $this->pdo->exec(
-                'CREATE TABLE IF NOT EXISTS `sessions` (
-                    `id` VARCHAR(128) PRIMARY KEY,
-                    `data` MEDIUMTEXT NOT NULL,
-                    `last_activity` INT UNSIGNED NOT NULL,
-                    INDEX `idx_sessions_activity` (`last_activity`)
-                ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci'
-            );
-        } catch (Throwable $e) {
-            error_log('[Savourly Session] Table init: ' . $e->getMessage());
-        }
     }
 
     public function open(string $path, string $name): bool { return true; }
@@ -95,9 +82,18 @@ function start_secure_session(): void
         || (isset($_SERVER['SERVER_PORT']) && (int)$_SERVER['SERVER_PORT'] === 443)
         || (strtolower((string)($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '')) === 'https');
 
-    $useDbSessions = strtolower(env_val('SESSION_DRIVER', '')) === 'db'
+    $scriptPath = $_SERVER['SCRIPT_NAME'] ?? '';
+    $isPublicGuestGet = ($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'GET'
+        && empty($_COOKIE['SAVOURLY_SESS'])
+        && ($scriptPath === '/index.php' || $scriptPath === '' || str_ends_with($scriptPath, '/index.php'))
+        && !str_contains($scriptPath, '/admin/')
+        && !str_contains($scriptPath, '/user/');
+
+    $useDbSessions = !$isPublicGuestGet && (
+        strtolower(env_val('SESSION_DRIVER', '')) === 'db'
         || getenv('VERCEL') !== false
-        || env_val('VERCEL', '') !== '';
+        || env_val('VERCEL', '') !== ''
+    );
 
     if ($useDbSessions) {
         $pdo = db();
@@ -145,9 +141,18 @@ function csrf_token(): string
     return $_SESSION['csrf_token'];
 }
 
+function public_stateless_csrf(): string
+{
+    $secret = env_val('DB_PASS', 'savourly') . '|' . env_val('APP_NAME', 'Savourly');
+    return hash_hmac('sha256', 'public_form_' . date('Y-m-d'), $secret);
+}
+
 function csrf_field(): string
 {
-    return '<input type="hidden" name="csrf_token" value="' . e(csrf_token()) . '">';
+    $tok = (getenv('VERCEL') !== false && empty($_COOKIE['SAVOURLY_SESS']))
+        ? public_stateless_csrf()
+        : csrf_token();
+    return '<input type="hidden" name="csrf_token" value="' . e($tok) . '">';
 }
 
 function verify_csrf(?string $token = null): bool
@@ -156,7 +161,13 @@ function verify_csrf(?string $token = null): bool
     if (!is_string($candidate) || $candidate === '') {
         return false;
     }
-    return hash_equals(csrf_token(), $candidate);
+    if (hash_equals(csrf_token(), $candidate)) {
+        return true;
+    }
+    if (getenv('VERCEL') !== false && hash_equals(public_stateless_csrf(), $candidate)) {
+        return true;
+    }
+    return false;
 }
 
 /**

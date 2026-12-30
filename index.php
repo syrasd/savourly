@@ -16,8 +16,10 @@ $regions = get_recipe_regions();
 $founders = savourly_founders();
 $initialBatch = array_slice($allRecipes, 0, 8);
 
-$monthlyPrice = (int)get_setting('premium_price_monthly', (string)PREMIUM_PRICE_MONTHLY);
-$yearlyPrice = (int)get_setting('premium_price_yearly', (string)PREMIUM_PRICE_YEARLY);
+$isGuestPublic = !is_logged_in() && (getenv('VERCEL') !== false || env_val('VERCEL', '') !== '');
+$monthlyPrice = $isGuestPublic ? PREMIUM_PRICE_MONTHLY : (int)get_setting('premium_price_monthly', (string)PREMIUM_PRICE_MONTHLY);
+$yearlyPrice = $isGuestPublic ? PREMIUM_PRICE_YEARLY : (int)get_setting('premium_price_yearly', (string)PREMIUM_PRICE_YEARLY);
+$publicCsrf = $isGuestPublic ? public_stateless_csrf() : csrf_token();
 
 $savedSlugs = [];
 if (is_logged_in()) {
@@ -201,7 +203,7 @@ $savedSet = array_flip($savedSlugs);
              data-ssr="1"
              data-endpoint="<?= e(url('api/recipes.php')) ?>"
              data-fav-endpoint="<?= e(url('api/favourite.php')) ?>"
-             data-csrf="<?= e(csrf_token()) ?>"
+             data-csrf="<?= e($publicCsrf) ?>"
              data-lang="<?= e($lang) ?>"
              data-view-label="<?= e(t('view_recipe')) ?>"
              data-saved="<?= e(json_encode(array_values($savedSlugs))) ?>">
