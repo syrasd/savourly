@@ -21,7 +21,7 @@ if (preg_match('#^/(config|includes|database|logs|ai|data|prompts)(/|$)#i', $cle
     exit('403 Forbidden');
 }
 
-if ($cleanPath === '/' || $cleanPath === '') {
+if ($cleanPath === '/' || $cleanPath === '' || $cleanPath === '/api/router.php') {
     $target = '/index.php';
 } elseif (is_dir($root . $cleanPath) && is_file($root . rtrim($cleanPath, '/') . '/index.php')) {
     $target = rtrim($cleanPath, '/') . '/index.php';
