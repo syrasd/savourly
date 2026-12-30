@@ -157,3 +157,11 @@ INSERT IGNORE INTO `site_settings` (`setting_key`, `setting_value`) VALUES
   ('maintenance_mode', '0'),
   ('ai_assistant_enabled', '1'),
   ('featured_recipe_slug', 'karachi-biryani');
+
+-- 10. Database-backed Sessions (for Vercel serverless multi-instance persistence)
+CREATE TABLE IF NOT EXISTS `sessions` (
+  `id` VARCHAR(128) PRIMARY KEY,
+  `data` MEDIUMTEXT NOT NULL,
+  `last_activity` INT UNSIGNED NOT NULL,
+  INDEX `idx_sessions_activity` (`last_activity`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

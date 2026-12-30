@@ -13,6 +13,78 @@ require_once dirname(__DIR__) . '/config/database.php';
  * - Server-side role & premium plan guards
  */
 
+class SavourlyDbSessionHandler implements SessionHandlerInterface
+{
+    private PDO $pdo;
+
+    public function __construct(PDO $pdo)
+    {
+        $this->pdo = $pdo;
+        // Auto-create sessions table if migration hasn't been run yet
+        try {
+            $this->pdo->exec(
+                'CREATE TABLE IF NOT EXISTS `sessions` (
+                    `id` VARCHAR(128) PRIMARY KEY,
+                    `data` MEDIUMTEXT NOT NULL,
+                    `last_activity` INT UNSIGNED NOT NULL,
+                    INDEX `idx_sessions_activity` (`last_activity`)
+                ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci'
+            );
+        } catch (Throwable $e) {
+            error_log('[Savourly Session] Table init: ' . $e->getMessage());
+        }
+    }
+
+    public function open(string $path, string $name): bool { return true; }
+    public function close(): bool { return true; }
+
+    public function read(string $id): string|false
+    {
+        try {
+            $stmt = $this->pdo->prepare('SELECT data FROM sessions WHERE id = :id LIMIT 1');
+            $stmt->execute([':id' => $id]);
+            $row = $stmt->fetchColumn();
+            return is_string($row) ? $row : '';
+        } catch (Throwable $e) {
+            return '';
+        }
+    }
+
+    public function write(string $id, string $data): bool
+    {
+        try {
+            $stmt = $this->pdo->prepare(
+                'INSERT INTO sessions (id, data, last_activity) VALUES (:id, :data, :ts)
+                 ON DUPLICATE KEY UPDATE data = VALUES(data), last_activity = VALUES(last_activity)'
+            );
+            return $stmt->execute([':id' => $id, ':data' => $data, ':ts' => time()]);
+        } catch (Throwable $e) {
+            return false;
+        }
+    }
+
+    public function destroy(string $id): bool
+    {
+        try {
+            $stmt = $this->pdo->prepare('DELETE FROM sessions WHERE id = :id');
+            return $stmt->execute([':id' => $id]);
+        } catch (Throwable $e) {
+            return false;
+        }
+    }
+
+    public function gc(int $max_lifetime): int|false
+    {
+        try {
+            $stmt = $this->pdo->prepare('DELETE FROM sessions WHERE last_activity < :cutoff');
+            $stmt->execute([':cutoff' => time() - $max_lifetime]);
+            return $stmt->rowCount();
+        } catch (Throwable $e) {
+            return false;
+        }
+    }
+}
+
 function start_secure_session(): void
 {
     if (session_status() === PHP_SESSION_ACTIVE) {
@@ -20,7 +92,19 @@ function start_secure_session(): void
     }
 
     $isHttps = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off')
-        || (isset($_SERVER['SERVER_PORT']) && (int)$_SERVER['SERVER_PORT'] === 443);
+        || (isset($_SERVER['SERVER_PORT']) && (int)$_SERVER['SERVER_PORT'] === 443)
+        || (strtolower((string)($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '')) === 'https');
+
+    $useDbSessions = strtolower(env_val('SESSION_DRIVER', '')) === 'db'
+        || getenv('VERCEL') !== false
+        || env_val('VERCEL', '') !== '';
+
+    if ($useDbSessions) {
+        $pdo = db();
+        if ($pdo) {
+            session_set_save_handler(new SavourlyDbSessionHandler($pdo), true);
+        }
+    }
 
     ini_set('session.use_strict_mode', '1');
     ini_set('session.cookie_httponly', '1');
