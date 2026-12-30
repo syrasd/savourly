@@ -1,14 +1,12 @@
 {
-  "version": 2,
   "functions": {
-    "**/*.php": {
+    "api/*.php": {
       "runtime": "vercel-php@0.7.3"
     }
   },
-  "routes": [
-    { "src": "^/(config|includes|database|logs|ai|data|prompts)/.*", "status": 403, "dest": "/index.php" },
-    { "src": "^/\\.env.*", "status": 403, "dest": "/index.php" },
-    { "handle": "filesystem" },
-    { "src": "^/$", "dest": "/index.php" }
+  "rewrites": [
+    { "source": "/assets/(.*)", "destination": "/assets/$1" },
+    { "source": "/api/(.*\\.php)", "destination": "/api/$1" },
+    { "source": "/(.*)", "destination": "/api/router.php" }
   ]
 }
