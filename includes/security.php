@@ -85,15 +85,22 @@ function start_secure_session(): void
     $scriptPath = $_SERVER['SCRIPT_NAME'] ?? '';
     $isPublicGuestGet = ($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'GET'
         && empty($_COOKIE['SAVOURLY_SESS'])
+        && empty($_GET['lang'])
         && ($scriptPath === '/index.php' || $scriptPath === '' || str_ends_with($scriptPath, '/index.php'))
         && !str_contains($scriptPath, '/admin/')
         && !str_contains($scriptPath, '/user/');
 
-    $useDbSessions = !$isPublicGuestGet && (
-        strtolower(env_val('SESSION_DRIVER', '')) === 'db'
+    // On Vercel public guest GET (/), skip session_start() so Edge CDN caches HTML cleanly
+    if ($isPublicGuestGet && (getenv('VERCEL') !== false || env_val('VERCEL', '') !== '')) {
+        if (!isset($_SESSION)) {
+            $_SESSION = [];
+        }
+        return;
+    }
+
+    $useDbSessions = strtolower(env_val('SESSION_DRIVER', '')) === 'db'
         || getenv('VERCEL') !== false
-        || env_val('VERCEL', '') !== ''
-    );
+        || env_val('VERCEL', '') !== '';
 
     if ($useDbSessions) {
         $pdo = db();

@@ -16,7 +16,10 @@ $regions = get_recipe_regions();
 $founders = savourly_founders();
 $initialBatch = array_slice($allRecipes, 0, 8);
 
-$isGuestPublic = !is_logged_in() && (getenv('VERCEL') !== false || env_val('VERCEL', '') !== '');
+$isGuestPublic = !is_logged_in() && empty($_COOKIE['SAVOURLY_SESS']) && empty($_GET['lang']) && (getenv('VERCEL') !== false || env_val('VERCEL', '') !== '');
+if ($isGuestPublic && !headers_sent()) {
+    header('Cache-Control: public, s-maxage=120, stale-while-revalidate=600');
+}
 $monthlyPrice = $isGuestPublic ? PREMIUM_PRICE_MONTHLY : (int)get_setting('premium_price_monthly', (string)PREMIUM_PRICE_MONTHLY);
 $yearlyPrice = $isGuestPublic ? PREMIUM_PRICE_YEARLY : (int)get_setting('premium_price_yearly', (string)PREMIUM_PRICE_YEARLY);
 $publicCsrf = $isGuestPublic ? public_stateless_csrf() : csrf_token();
