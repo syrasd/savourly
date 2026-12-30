@@ -1,0 +1,8 @@
+# Savourly
+
+> Savourly is a bilingual (English and Urdu) Pakistani recipe platform featuring 346+ authentic regional recipes, smart ingredient search, and an AI culinary assistant.
+
+## Key Pages
+- [Home](https://savourly-gamma.vercel.app/): Browse 346+ Pakistani recipes, search by ingredient or region, and ask Savourly AI.
+- [Recipe Details](https://savourly-gamma.vercel.app/recipe.php?slug=karachi-biryani): View ingredients, prep/cook times, and step-by-step instructions.
+- [Premium Checkout](https://savourly-gamma.vercel.app/payment.php): Upgrade to Savourly Premium via WhatsApp checkout for cooking videos.

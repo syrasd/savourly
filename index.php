@@ -52,7 +52,7 @@ $savedSet = array_flip($savedSlugs);
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=optional" media="print" onload="this.media='all'">
     <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=optional"></noscript>
   <?php endif; ?>
-  <link rel="stylesheet" href="<?= e(url('assets/css/main.min.css?v=20261226b')) ?>">
+  <style><?= is_file(__DIR__ . '/assets/css/main.min.css') ? file_get_contents(__DIR__ . '/assets/css/main.min.css') : '' ?></style>
 </head>
 <body class="<?= $isRtl ? 'rtl' : '' ?>">
 <div class="site-frame">
