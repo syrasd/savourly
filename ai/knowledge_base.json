@@ -1,0 +1,100 @@
+{
+  "site_name": "Savourly",
+  "scope": "Pakistani recipes only (Sindh, Punjab, KP, Balochistan, Gilgit-Baltistan, Azad Kashmir, South Punjab)",
+  "api_source": "https://pakistani.recipes/api/recipes.json",
+  "pricing": {
+    "free_pkr": 0,
+    "premium_monthly_pkr": 499,
+    "premium_yearly_pkr": 4499,
+    "premium_exclusive_feature": "Step-by-step cooking videos for every recipe (server-side protected)"
+  },
+  "payment_methods": ["WhatsApp Checkout (payment.php)"],
+  "founders": [
+    "Syeda Shafia Haider (Co-Founder & Lead Architect)",
+    "Jannat Tauseef Butt (Co-Founder & Culinary Director)",
+    "Minahil Masood (Co-Founder & Experience Lead)"
+  ],
+  "faq": [
+    {
+      "intent": "about_site",
+      "keywords": ["savourly", "what is", "about", "website", "purpose", "platform", "ye kya hai", "kya hai", "سیورلی", "تعارف", "مقصد"],
+      "answer_en": "**Savourly** is a bilingual (English & Urdu) Pakistani recipe platform powered by the live Pakistani Recipes API (`346+` authentic dishes across Punjab, Sindh, KP, Balochistan, Gilgit-Baltistan, and Azad Kashmir). Visitors enjoy a clean scrollable homepage with smart ingredient search and our trained AI assistant, while registered members unlock a personal dashboard, favourites, profile, and optional Premium cooking videos.",
+      "answer_ur": "**سیورلی (Savourly)** انگریزی اور اردو دونوں زبانوں میں دستیاب ایک جدید پاکستانی ریسیپی پلیٹ فارم ہے جو لائیو اے پی آئی کے ذریعے 346 سے زائد مستند پاکستانی پکوان پیش کرتا ہے۔ آپ یہاں اسمارٹ سرچ، اے آئی کچن اسسٹنٹ، پسندیدہ فہرست اور پریمیم کوکنگ ویڈیوز تک رسائی حاصل کر سکتے ہیں۔"
+    },
+    {
+      "intent": "founders",
+      "keywords": ["founder", "founders", "who made", "who built", "created", "team", "owners", "syeda", "shafia", "jannat", "tauseef", "minahil", "masood", "بانی", "بنایا", "ٹیم"],
+      "answer_en": "Savourly was founded by three passionate creators:\n1. **Syeda Shafia Haider** — Co-Founder & Lead Architect\n2. **Jannat Tauseef Butt** — Co-Founder & Culinary Director\n3. **Minahil Masood** — Co-Founder & Experience Lead\n\nYou can read each founder's personal message in the **Message from Founders** section on the homepage!",
+      "answer_ur": "سیورلی کی بنیاد تین پرجوش بانیان نے رکھی:\n1. **سیدہ شافیہ حیدر (Syeda Shafia Haider)** — شریک بانی اور لیڈ آرکیٹیکٹ\n2. **جنت توصیف بٹ (Jannat Tauseef Butt)** — شریک بانی اور کلینری ڈائریکٹر\n3. **مناہل مسعود (Minahil Masood)** — شریک بانی اور ایکسپیرینس لیڈ"
+    },
+    {
+      "intent": "pricing_plans",
+      "keywords": ["price", "pricing", "plan", "plans", "free", "premium", "cost", "fee", "upgrade", "subscription", "how much", "kitne", "qeemat", "پرائسنگ", "پریمیم", "مفت", "قیمت", "فیس"],
+      "answer_en": "Savourly offers two simple plans:\n• **Free Plan (PKR 0 / forever):** Access all 346+ Pakistani recipes, smart English/Urdu/Roman-Urdu search, favourites, profile, and the Savourly AI assistant.\n• **Premium Plan (PKR 499/month or PKR 4,499/year):** Everything in Free **plus exclusive step-by-step cooking videos for every recipe**, protected by server-side access verification.\n\nClick any **Go Premium** button to open our dedicated Payment Page and choose your preferred payment method!",
+      "answer_ur": "سیورلی پر دو آسان پلان موجود ہیں:\n• **فری پلان (0 روپے):** تمام 346+ ترکیبیں، اسمارٹ سرچ، پسندیدہ فہرست، پروفائل اور سیورلی اے آئی چیٹ بوٹ۔\n• **پریمیم پلان (499 روپے ماہانہ یا 4,499 روپے سالانہ):** فری کی تمام سہولیات کے ساتھ **ہر ترکیب کی مکمل کوکنگ ویڈیو** (سرور سائیڈ سیکیورٹی کے ساتھ)۔"
+    },
+    {
+      "intent": "payment_methods",
+      "keywords": ["pay", "payment", "payments", "whatsapp", "checkout", "receipt", "adaigi", "ادائیگی", "پیمنٹ", "واٹس ایپ"],
+      "answer_en": "Clicking **Go Premium** takes you to our **WhatsApp Checkout** page (`payment.php`). Log in, select **Monthly** or **Yearly**, and tap **Continue on WhatsApp** — a pending Order Reference (`SAV-2026-...`) is saved and WhatsApp opens with your order details. Premium is activated as soon as an admin confirms **Payment received**.",
+      "answer_ur": "**پریمیم** بٹن پر کلک کرنے سے آپ ہمارے **واٹس ایپ پیمنٹ پیج** پر پہنچ جائیں گے۔ لاگ ان کر کے ماہانہ یا سالانہ پلان منتخب کریں اور **واٹس ایپ پر جاری رکھیں** دبائیں۔ ایڈمن کی تصدیق کے بعد آپ کا پریمیم پلان فعال ہو جائے گا۔"
+    },
+    {
+      "intent": "user_dashboard",
+      "keywords": ["login", "signup", "sign up", "register", "account", "dashboard", "favourite", "favorite", "favourites", "profile", "logout", "لاگ ان", "سائن اپ", "ڈیش بورڈ", "پروفائل", "پسندیدہ"],
+      "answer_en": "Once you log in, the top navbar switches to a clean 5-option **side menu**:\n1. **Dashboard** — your name, welcome note, top pick recipe, and activity overview\n2. **Recipes** — browse & search all 346+ dishes with ingredients, steps, and video badges\n3. **Favourites** — every dish you have liked/saved\n4. **Profile** — update your name, bio, preferred language (EN/UR), password, or upgrade to Premium\n5. **Log out** — safely ends your session and returns to the homepage.",
+      "answer_ur": "لاگ ان کرنے کے بعد اوپر والا نیوبار 5 آپشنز والے **سائیڈ مینو** میں تبدیل ہو جاتا ہے:\n1. **ڈیش بورڈ** (خوش آمدید اور ٹاپ پِک ریسیپی)\n2. **ترکیبیں** (تمام 346+ پکوان)\n3. **پسندیدہ** (آپ کے محفوظ کردہ پکوان)\n4. **پروفائل** (اکاؤنٹ سیٹنگز اور پلان اپ گریڈ)\n5. **لاگ آؤٹ**"
+    },
+    {
+      "intent": "admin_panel",
+      "keywords": ["admin", "administrator", "members table", "moderation", "manage", "control", "analytics", "sync api", "ایڈمن", "کنٹرول", "میمبرز"],
+      "answer_en": "Savourly includes a dedicated **Admin Panel** accessible strictly to authorized admins (`role = 'admin'` verified on the server on every page). Admins can:\n• Track **Free vs. Premium members** in a searchable table\n• Monitor analytics charts (members, categories, regions, revenue)\n• **Sync live recipes** directly from `pakistani.recipes/api/recipes.json` and manage video URLs\n• Review & **approve/reject Premium payments**\n• Monitor **AI Chatbot logs** and test knowledge responses\n• Read & resolve **Contact messages**\n• Configure site settings and pricing.",
+      "answer_ur": "سیورلی میں ایک مکمل **ایڈمن پینل** شامل ہے جو صرف مجاز ایڈمنز کے لیے سرور سائیڈ چیک کے بعد کھلتا ہے۔ یہاں سے ایڈمنز فری اور پریمیم ممبرز، لائیو اے پی آئی سنک، پیمنٹ منظوری، چیٹ بوٹ لاگز، پیغامات اور سائٹ سیٹنگز کو کنٹرول کر سکتے ہیں۔"
+    },
+    {
+      "intent": "language_support",
+      "keywords": ["urdu", "english", "language", "rtl", "translate", "bilingual", "اردو", "انگریزی", "زبان"],
+      "answer_en": "Yes! Savourly supports both **English** and **Urdu** with full right-to-left (`RTL`) layout switching. Use the **EN / اردو** toggle in the navbar at any time. Our Smart Recipe Search also understands **Roman Urdu** words like *chawal*, *murgh*, *gosht*, *aloo*, *daal*, *roti*, and *meetha*!",
+      "answer_ur": "جی ہاں! سیورلی **انگریزی** اور **اردو (RTL)** دونوں زبانوں کو سپورٹ کرتا ہے۔ نیوبار میں موجود **EN / اردو** بٹن سے آپ فوراً زبان بدل سکتے ہیں۔ ہماری اسمارٹ سرچ رومن اردو الفاظ مثلاً *chawal, murgh, gosht, aloo, daal* بھی سمجھتی ہے۔"
+    },
+    {
+      "intent": "security",
+      "keywords": ["security", "secure", "safe", "password", "csrf", "xss", "sql injection", "video lock", "protect", "سیکیورٹی", "محفوظ", "پاس ورڈ"],
+      "answer_en": "Security is enforced server-side in PHP & MySQL:\n• **SQL Injection:** PDO prepared statements for every query\n• **Passwords:** Hashed with `password_hash()` (never plain text)\n• **XSS:** Escaped with `htmlspecialchars()`\n• **CSRF:** Unique token on every form and POST API\n• **Sessions:** `session_regenerate_id(true)` with `HttpOnly` & `SameSite=Lax`\n• **Brute Force:** Rate-limited login attempts & chatbot requests\n• **Premium Videos:** Server-side plan check in `api/video.php` blocks free accounts even if they know the URL\n• **Secrets:** Stored in `.env` and excluded via `.gitignore`.",
+      "answer_ur": "سیورلی میں سرور سائیڈ سیکیورٹی استعمال کی گئی ہے: PDO پریپیئرڈ اسٹیٹمنٹس، `password_hash()`، XSS اور CSRF پروٹیکشن، ریٹ لیمیٹنگ اور پریمیم ویڈیوز کے لیے سرور سائیڈ ویریفیکیشن۔"
+    },
+    {
+      "intent": "api_info",
+      "keywords": ["api", "data source", "pakistani.recipes", "how many recipes", "total recipes", "database", "sync", "اے پی آئی", "ڈیٹا"],
+      "answer_en": "Savourly connects directly to the open **Pakistani Recipes API** (`https://pakistani.recipes/api/recipes.json`) containing **346+ authentic recipes** across categories like Main Course, Appetizer, Snack, Dessert, Breakfast, Bread, Beverage, and Side Dish — covering Sindh, Punjab, KP, Balochistan, Gilgit-Baltistan, Azad Kashmir, and South Punjab. Admins can refresh the catalog anytime with one click.",
+      "answer_ur": "سیورلی براہِ راست **Pakistani Recipes API** (`https://pakistani.recipes/api/recipes.json`) سے جڑا ہوا ہے جس میں 346 سے زائد مستند پاکستانی پکوان، ان کی تصاویر، علاقے اور اقسام شامل ہیں۔"
+    },
+    {
+      "intent": "contact",
+      "keywords": ["contact", "support", "help", "email", "reach", "feedback", "message", "رابطہ", "مدد", "ای میل"],
+      "answer_en": "You can reach the Savourly team through the **Contact** section right at the bottom of the homepage. Every submitted message is safely saved into our database and reviewed inside the Admin Panel inbox!",
+      "answer_ur": "آپ ہوم پیج کے آخر میں موجود **رابطہ (Contact)** سیکشن کے ذریعے اپنا پیغام سیورلی ٹیم کو بھیج سکتے ہیں۔"
+    }
+  ],
+  "ingredient_synonyms": {
+    "rice": ["rice", "chawal", "biryani", "pulao", "tahari", "khichdi", "zarda", "kheer", "kabuli", "basmati", "چاول", "بریانی", "پلاؤ"],
+    "chicken": ["chicken", "murgh", "murghi", "tikka", "karahi", "chargha", "korma", "handi", "zinger", "shawarma", "boti", "چکن", "مرغ", "مرغی"],
+    "beef": ["beef", "nihari", "haleem", "paya", "kebab", "kofta", "shami", "qeema", "keema", "balti", "hunter", "بیف", "گوشت", "نہاری"],
+    "mutton": ["mutton", "lamb", "gosht", "dum pukht", "rosh", "kunna", "shinwari", "sajji", "karahi", "مٹن", "بکرا", "دنبہ"],
+    "lentils": ["daal", "dal", "lentil", "lentils", "chana", "mash", "masoor", "moong", "lobia", "rajma", "haleem", "دال", "چنے"],
+    "potato": ["aloo", "potato", "potatoes", "samosa", "pakora", "bhujia", "chaat", "fries", "آلو", "سموسہ"],
+    "sweet": ["sweet", "dessert", "meetha", "halwa", "kheer", "gulab jamun", "jalebi", "barfi", "mithai", "zarda", "ras malai", "kulfi", "falooda", "شیرینی", "میٹھا", "حلوہ", "کھیر"],
+    "bread": ["bread", "roti", "naan", "paratha", "puri", "kulcha", "chapati", "sheermal", "taftan", "roghni", "روٹی", "نان", "پراٹھا"],
+    "breakfast": ["breakfast", "nashta", "halwa puri", "nihari", "paya", "paratha", "omelette", "anda", "chanay", "lassi", "chai", "ناشتہ", "چائے"],
+    "drink": ["drink", "beverage", "chai", "tea", "lassi", "sharbat", "rooh afza", "sattu", "kawa", "kahwa", "falooda", "shake", "شربت", "لسی", "چائے"],
+    "fish": ["fish", "machli", "machi", "prawn", "shrimp", "jhinga", "sindhi", "مچھلی", "جھینگا"],
+    "kebab": ["kebab", "kabab", "chapli", "seekh", "shami", "gola", "reshmi", "bihari", "malai boti", "کباب"],
+    "quick": ["easy", "quick", "fast", "jhatpat", "simple", "asan", "آسان", "جلدی"]
+  },
+  "off_topic_keywords": [
+    "bitcoin", "crypto", "ethereum", "stock market", "forex", "weather", "forecast",
+    "president", "election", "politics", "prime minister", "cricket score", "football",
+    "movie", "netflix", "song lyrics", "homework", "python code", "javascript bug",
+    "solve equation", "algebra", "calculus", "physics", "horoscope", "astrology"
+  ]
+}

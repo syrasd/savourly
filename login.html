@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login &amp; Sign Up — Savourly</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;600;700&family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <div class="page-frame">
+    <header class="site-header">
+      <nav class="nav-bar" aria-label="Login navigation">
+        <a href="index.html" class="brand-logo">
+          <span class="logo-mark" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 17h18"/><path d="M5 17a7 7 0 0 1 14 0"/><path d="M12 7V5"/></svg>
+          </span>
+          <span>Savourly<span class="brand-dot">.</span></span>
+        </a>
+        <div class="nav-actions" style="padding-inline-end:1.5rem;">
+          <div class="lang-toggle">
+            <button type="button" class="active" data-lang-btn="en">EN</button>
+            <button type="button" data-lang-btn="ur">اردو</button>
+          </div>
+          <a href="index.html" class="btn btn-outline btn-sm">← Back to Home</a>
+        </div>
+      </nav>
+    </header>
+
+    <main class="split-page-shell">
+      <div class="container">
+        <div class="auth-layout">
+          <div>
+            <span class="eyebrow">Welcome to Savourly</span>
+            <h1 class="section-title" style="margin-bottom:1rem;">Your personal Pakistani recipe kitchen awaits</h1>
+            <p class="section-subtitle" style="margin-bottom:2rem;">
+              Sign in to access your 5-option personal sidebar with Dashboard, Recipes, Favourites, Profile, and Log out — or enter the role-protected Admin Dashboard.
+            </p>
+            <img src="assets/images/hero-biryani.jpg" alt="Savourly Chicken Biryani" style="width:min(360px,90%);border-radius:50%;box-shadow:var(--shadow-lg);border:12px solid #fff;">
+          </div>
+
+          <div class="auth-card">
+            <div class="auth-tabs" role="tablist">
+              <button type="button" class="auth-tab active" data-auth-tab="login" role="tab">Login</button>
+              <button type="button" class="auth-tab" data-auth-tab="signup" role="tab">Sign Up</button>
+            </div>
+
+            <form id="login-form">
+              <div class="form-group">
+                <label for="login-email">Email Address</label>
+                <input id="login-email" type="email" class="form-control" placeholder="you@example.com" required>
+              </div>
+              <div class="form-group">
+                <label for="login-password">Password</label>
+                <input id="login-password" type="password" class="form-control" placeholder="Minimum 8 characters" minlength="8" required>
+              </div>
+              <button type="submit" class="btn btn-primary btn-lg" style="width:100%;">Login to Savourly</button>
+            </form>
+
+            <form id="signup-form" style="display:none;">
+              <div class="form-group">
+                <label for="signup-name">Full Name</label>
+                <input id="signup-name" type="text" class="form-control" placeholder="Your full name" required>
+              </div>
+              <div class="form-group">
+                <label for="signup-email">Email Address</label>
+                <input id="signup-email" type="email" class="form-control" placeholder="you@example.com" required>
+              </div>
+              <div class="form-group">
+                <label for="signup-password">Password (min 8 chars)</label>
+                <input id="signup-password" type="password" class="form-control" placeholder="Create a strong password" minlength="8" required>
+              </div>
+              <button type="submit" class="btn btn-primary btn-lg" style="width:100%;">Create Free Account</button>
+            </form>
+
+            <div class="quick-demo-box">
+              <p>Quick Preview Access (before PHP/MySQL deployment):</p>
+              <div class="demo-btn-row">
+                <button type="button" class="btn btn-outline btn-sm" id="demo-free-btn">Free User Portal</button>
+                <button type="button" class="btn btn-brand-outline btn-sm" id="demo-prem-btn">Premium User Portal</button>
+                <button type="button" class="btn btn-primary btn-sm" id="demo-admin-btn">Admin Dashboard</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-bottom" style="border-top:none;padding-top:0;">
+          <span data-i18n="footer_rights">© 2026 Savourly. All rights reserved.</span>
+          <span>Secured in PHP mode with password_hash(), CSRF &amp; PDO</span>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/i18n.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const tabs = document.querySelectorAll('[data-auth-tab]');
+      const loginForm = document.getElementById('login-form');
+      const signupForm = document.getElementById('signup-form');
+
+      const switchTab = (tab) => {
+        tabs.forEach((b) => b.classList.toggle('active', b.getAttribute('data-auth-tab') === tab));
+        loginForm.style.display = tab === 'login' ? 'block' : 'none';
+        signupForm.style.display = tab === 'signup' ? 'block' : 'none';
+      };
+
+      if (new URLSearchParams(location.search).get('tab') === 'signup') switchTab('signup');
+      tabs.forEach((b) => b.addEventListener('click', () => switchTab(b.getAttribute('data-auth-tab'))));
+
+      loginForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const email = document.getElementById('login-email').value.trim().toLowerCase();
+        const isAdmin = ['shafia@savourly.pk', 'jannat@savourly.pk', 'minahil@savourly.pk'].includes(email);
+        window.SavourlyStore.setSession({
+          name: isAdmin ? 'Savourly Founder Admin' : email.split('@')[0],
+          email,
+          role: isAdmin ? 'admin' : 'user',
+          plan: isAdmin ? 'premium' : 'free',
+        });
+        location.href = isAdmin ? 'admin/dashboard.html' : 'user/dashboard.html';
+      });
+
+      signupForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        window.SavourlyStore.setSession({
+          name: document.getElementById('signup-name').value.trim(),
+          email: document.getElementById('signup-email').value.trim(),
+          role: 'user',
+          plan: 'free',
+        });
+        location.href = 'user/dashboard.html';
+      });
+
+      document.getElementById('demo-free-btn').addEventListener('click', () => {
+        window.SavourlyStore.setSession({ name: 'Fatima Noor', email: 'fatima.noor@example.com', role: 'user', plan: 'free' });
+        location.href = 'user/dashboard.html';
+      });
+      document.getElementById('demo-prem-btn').addEventListener('click', () => {
+        window.SavourlyStore.setSession({ name: 'Ayesha Siddiqui', email: 'ayesha.s@example.com', role: 'user', plan: 'premium' });
+        location.href = 'user/dashboard.html';
+      });
+      document.getElementById('demo-admin-btn').addEventListener('click', () => {
+        window.SavourlyStore.setSession({ name: 'Syeda Shafia Haider', email: 'shafia@savourly.pk', role: 'admin', plan: 'premium' });
+        location.href = 'admin/dashboard.html';
+      });
+    });
+  </script>
+</body>
+</html>

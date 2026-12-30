@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard — Savourly Control Center</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;600;700&family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="../assets/css/dashboard.css">
+</head>
+<body class="dash-body">
+  <div class="dash-shell">
+    <!-- Admin Sidebar -->
+    <aside id="dash-sidebar" class="dash-sidebar" aria-label="Admin navigation">
+      <div class="sidebar-brand">
+        <a href="../index.html" class="brand-logo" style="font-size:1.35rem;">
+          <span>Savourly<span class="brand-dot">.</span></span>
+        </a>
+        <span class="sidebar-role-pill">Admin</span>
+      </div>
+
+      <span class="sidebar-section-label">Management</span>
+      <ul class="sidebar-nav">
+        <li>
+          <button type="button" class="sidebar-link active" data-admin-tab="overview">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+            Overview
+          </button>
+        </li>
+        <li>
+          <button type="button" class="sidebar-link" data-admin-tab="members">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            Members (Free / Pro)
+          </button>
+        </li>
+        <li>
+          <button type="button" class="sidebar-link" data-admin-tab="recipes">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+            Recipes &amp; Videos
+          </button>
+        </li>
+        <li>
+          <button type="button" class="sidebar-link" data-admin-tab="payments">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+            Payments &amp; Revenue
+          </button>
+        </li>
+        <li>
+          <button type="button" class="sidebar-link" data-admin-tab="ai">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            AI &amp; Search Logs
+          </button>
+        </li>
+        <li>
+          <button type="button" class="sidebar-link" data-admin-tab="settings">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+            System Settings
+          </button>
+        </li>
+        <li style="margin-top:auto;">
+          <button type="button" class="sidebar-link logout-link" data-logout-btn>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+            Log out
+          </button>
+        </li>
+      </ul>
+    </aside>
+
+    <!-- Main Admin Area -->
+    <div class="dash-main">
+      <header class="dash-topbar">
+        <div class="dash-topbar-left">
+          <button type="button" id="dash-mobile-toggle" class="dash-mobile-toggle" aria-label="Toggle sidebar">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          </button>
+          <div>
+            <h1 id="admin-page-title">Executive Overview</h1>
+            <p class="dash-topbar-sub">Savourly Control Center • 3 Founder Admins Protected</p>
+          </div>
+        </div>
+
+        <div class="dash-topbar-right">
+          <a href="../index.html" class="btn btn-outline btn-sm">View Public Site</a>
+          <div class="user-chip">
+            <div class="user-chip-avatar">SH</div>
+            <div class="user-chip-meta">
+              <strong>Founder Admin</strong>
+              <span>Role: Admin</span>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main class="dash-content">
+        <div class="notice-banner">
+          <span><strong>Members Phase Note:</strong> This dashboard tracks Free &amp; Premium members interactively right now. Live self-registration sync connects automatically when deployed with <code>database/schema.sql</code> and PHP/MySQL.</span>
+          <button type="button" id="export-members-csv" class="btn btn-primary btn-sm">Export CSV Report</button>
+        </div>
+
+        <!-- ==================== OVERVIEW ==================== -->
+        <section id="admin-view-overview" class="admin-tab-view active">
+          <div class="kpi-grid">
+            <div class="kpi-card">
+              <div class="kpi-top"><span>Total Tracked Members</span><span class="kpi-icon">👥</span></div>
+              <div class="kpi-value" data-kpi-total>10</div>
+              <div class="kpi-trend">+24% this month</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-top"><span>Free Members</span><span class="kpi-icon">○</span></div>
+              <div class="kpi-value" data-kpi-free>4</div>
+              <div class="kpi-trend">Full recipes &amp; chatbot access</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-top"><span>Premium Members</span><span class="kpi-icon">★</span></div>
+              <div class="kpi-value" data-kpi-premium>6</div>
+              <div class="kpi-trend"><span data-kpi-pct>60%</span> conversion rate</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-top"><span>Recorded Revenue</span><span class="kpi-icon">₨</span></div>
+              <div class="kpi-value">PKR 5,987</div>
+              <div class="kpi-trend">JazzCash, Easypaisa &amp; Card</div>
+            </div>
+          </div>
+
+          <div class="dash-grid-2">
+            <div class="dash-panel">
+              <div class="panel-header">
+                <div>
+                  <h2>Monthly Member Growth</h2>
+                  <p>Free vs Premium sign-up trend (Jul – Dec 2026)</p>
+                </div>
+              </div>
+              <div id="admin-growth-chart" class="bar-chart"></div>
+              <div class="chart-legend">
+                <span><span class="legend-dot" style="background:#1A1A1A;"></span>Free Members</span>
+                <span><span class="legend-dot" style="background:var(--brand);"></span>Premium Members</span>
+              </div>
+            </div>
+
+            <div class="dash-panel">
+              <div class="panel-header">
+                <div>
+                  <h2>Free vs Premium Split</h2>
+                  <p>Current active distribution</p>
+                </div>
+              </div>
+              <div class="donut-wrap">
+                <div id="admin-donut" class="donut-chart">
+                  <div class="donut-hole">
+                    <strong data-kpi-pct>60%</strong>
+                    <span>Premium</span>
+                  </div>
+                </div>
+                <div class="donut-stats">
+                  <div class="donut-stat-row">
+                    <span>Premium</span>
+                    <strong style="color:var(--brand);" data-kpi-premium>6</strong>
+                  </div>
+                  <div class="donut-stat-row">
+                    <span>Free</span>
+                    <strong data-kpi-free>4</strong>
+                  </div>
+                  <div class="donut-stat-row">
+                    <span>Total</span>
+                    <strong data-kpi-total>10</strong>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="dash-panel">
+            <div class="panel-header">
+              <div>
+                <h2>Recent Member Activity</h2>
+                <p>Latest accounts tracked across Free and Premium plans</p>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Member Name</th>
+                    <th>Email</th>
+                    <th>Plan</th>
+                    <th>Last Seen</th>
+                  </tr>
+                </thead>
+                <tbody id="admin-overview-members"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== MEMBERS ==================== -->
+        <section id="admin-view-members" class="admin-tab-view">
+          <div class="dash-panel">
+            <div class="panel-header">
+              <div>
+                <h2>Free &amp; Premium Members Table</h2>
+                <p>Filter, search, inspect, and toggle Free ↔ Premium status directly.</p>
+              </div>
+            </div>
+
+            <div class="table-toolbar">
+              <input id="admin-member-search" type="search" class="form-control" style="max-width:340px;" placeholder="Search by name, email or role...">
+              <select id="admin-plan-filter" class="form-control" style="max-width:200px;">
+                <option value="all">All Plans</option>
+                <option value="free">Free Members Only</option>
+                <option value="premium">Premium Members Only</option>
+              </select>
+            </div>
+
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Role</th>
+                    <th>Plan</th>
+                    <th>Status</th>
+                    <th>Joined</th>
+                    <th>Control</th>
+                  </tr>
+                </thead>
+                <tbody id="admin-members-body"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="dash-panel">
+            <div class="panel-header">
+              <div>
+                <h2>Add Member Manually (Preview Tracker)</h2>
+                <p>Stage member rows before live PHP registration opens.</p>
+              </div>
+            </div>
+            <form id="admin-add-member-form" class="form-grid-2" style="grid-template-columns:1.2fr 1.4fr 0.9fr auto;align-items:end;">
+              <div class="form-group" style="margin-bottom:0;">
+                <label for="new-member-name">Full Name</label>
+                <input id="new-member-name" type="text" class="form-control" placeholder="e.g. Sara Khan" required>
+              </div>
+              <div class="form-group" style="margin-bottom:0;">
+                <label for="new-member-email">Email</label>
+                <input id="new-member-email" type="email" class="form-control" placeholder="sara@example.com" required>
+              </div>
+              <div class="form-group" style="margin-bottom:0;">
+                <label for="new-member-plan">Plan</label>
+                <select id="new-member-plan" class="form-control">
+                  <option value="free">Free</option>
+                  <option value="premium">Premium</option>
+                </select>
+              </div>
+              <button type="submit" class="btn btn-primary">Add Member</button>
+            </form>
+          </div>
+        </section>
+
+        <!-- ==================== RECIPES & VIDEOS ==================== -->
+        <section id="admin-view-recipes" class="admin-tab-view">
+          <div class="dash-panel">
+            <div class="panel-header">
+              <div>
+                <h2>Recipes &amp; Server-Protected Videos</h2>
+                <p>Control which Pakistani recipes expose Premium HD video streams.</p>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Recipe</th>
+                    <th>Category</th>
+                    <th>Prep Time</th>
+                    <th>Calories</th>
+                    <th>Access Tier</th>
+                    <th>Video Toggle</th>
+                  </tr>
+                </thead>
+                <tbody id="admin-recipes-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== PAYMENTS ==================== -->
+        <section id="admin-view-payments" class="admin-tab-view">
+          <div class="dash-panel">
+            <div class="panel-header">
+              <div>
+                <h2>Payments &amp; Subscription Log</h2>
+                <p>Includes live checkouts submitted from <code>payment.html</code>.</p>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Txn ID</th>
+                    <th>Member</th>
+                    <th>Method</th>
+                    <th>Plan</th>
+                    <th>Amount</th>
+                    <th>Date</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody id="admin-payments-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== AI LOGS ==================== -->
+        <section id="admin-view-ai" class="admin-tab-view">
+          <div class="dash-panel">
+            <div class="panel-header">
+              <div>
+                <h2>Trained Savourly AI Assistant Logs</h2>
+                <p>Monitors recipe discovery, pricing help, founder queries, and off-topic refusals.</p>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Time</th>
+                    <th>User Question</th>
+                    <th>Detected Intent</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody id="admin-ai-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== SETTINGS ==================== -->
+        <section id="admin-view-settings" class="admin-tab-view">
+          <div class="settings-grid">
+            <div class="dash-panel">
+              <div class="panel-header">
+                <div>
+                  <h2>Pakistani Recipes API</h2>
+                  <p><code>https://pakistani.recipes/api/recipes.json</code></p>
+                </div>
+              </div>
+              <p style="font-size:0.9rem;margin-bottom:0.85rem;">Connected directly inside the logged-in User Portal (Recipes tab) — 340+ authentic Pakistani recipes, open JSON under <strong>CC BY 4.0</strong>, no API key required.</p>
+              <span class="badge badge-premium">Active • Keyless Open API</span>
+              <p style="font-size:0.8rem;margin-top:0.85rem;">PHP Proxy: <code>api/recipe_lookup.php</code> • Attribution shown in footer.</p>
+            </div>
+
+            <div class="dash-panel">
+              <div class="panel-header">
+                <div>
+                  <h2>Protected Founder Admin Accounts</h2>
+                  <p>Role-checked server-side on every admin PHP route.</p>
+                </div>
+              </div>
+              <ul class="plan-features" style="margin-bottom:0;">
+                <li><span class="feat-icon">1</span> <strong>Syeda Shafia Haider</strong> — <code>shafia@savourly.pk</code></li>
+                <li><span class="feat-icon">2</span> <strong>Jannat Tauseef Butt</strong> — <code>jannat@savourly.pk</code></li>
+                <li><span class="feat-icon">3</span> <strong>Minahil Masood</strong> — <code>minahil@savourly.pk</code></li>
+              </ul>
+              <p style="font-size:0.8rem;margin-top:1rem;">Brand color token: <strong>#B91422</strong> • Text: <strong>#000000</strong> • Passwords hashed via <code>password_hash()</code>.</p>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="../assets/js/data.js?v=4"></script>
+  <script src="../assets/js/i18n.js?v=4"></script>
+  <script src="../assets/js/main.js?v=4"></script>
+  <script src="../assets/js/admin.js?v=4"></script>
+</body>
+</html>
