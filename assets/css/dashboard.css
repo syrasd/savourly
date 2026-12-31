@@ -108,14 +108,21 @@ html[dir="rtl"] .dash-main {
 .dash-topbar {
   background: var(--bg-surface);
   border-bottom: 1px solid var(--border-light);
-  padding: 16px clamp(20px, 3vw, 40px);
+  padding: 16px clamp(16px, 3vw, 40px);
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 16px;
+  flex-wrap: wrap;
+  gap: 12px;
   position: sticky;
   top: 0;
   z-index: 800;
+}
+
+.form-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
 }
 
 .dash-title {
@@ -402,7 +409,28 @@ html[dir="rtl"] .data-table th {
 }
 
 @media (max-width: 600px) {
-  .kpi-grid {
+  .kpi-grid,
+  .form-grid-2 {
     grid-template-columns: 1fr;
+  }
+  .dash-content {
+    padding: 16px 14px;
+  }
+  .dash-panel {
+    padding: 18px 14px;
+  }
+  .chart-bar-row {
+    grid-template-columns: 100px 1fr 38px;
+    gap: 8px;
+    font-size: 0.8rem;
+  }
+  .donut-wrap {
+    justify-content: center;
+    text-align: center;
+    gap: 18px;
+  }
+  .top-pick-banner {
+    padding: 18px;
+    gap: 18px;
   }
 }

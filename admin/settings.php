@@ -37,9 +37,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && $pdo && verify_csrf()) {
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="<?= e(url('assets/css/variables.css')) ?>">
-  <link rel="stylesheet" href="<?= e(url('assets/css/style.css')) ?>">
-  <link rel="stylesheet" href="<?= e(url('assets/css/dashboard.css')) ?>">
+  <link rel="stylesheet" href="<?= e(url('assets/css/main.min.css?v=20261231')) ?>">
+  <link rel="stylesheet" href="<?= e(url('assets/css/dashboard.min.css?v=20261231')) ?>">
 </head>
 <body class="dash-body">
 <div class="dash-shell">
@@ -69,7 +68,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && $pdo && verify_csrf()) {
             <label for="setSiteName">Site Name</label>
             <input type="text" id="setSiteName" name="site_name" class="input-control" value="<?= e(get_setting('site_name', APP_NAME)) ?>" required>
           </div>
-          <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+          <div class="form-grid-2">
             <div class="form-group">
               <label for="setMonthly">Premium Monthly Price (PKR)</label>
               <input type="number" id="setMonthly" name="premium_price_monthly" class="input-control" value="<?= e(get_setting('premium_price_monthly', (string)PREMIUM_PRICE_MONTHLY)) ?>" required>
@@ -94,6 +93,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && $pdo && verify_csrf()) {
   </div>
 </div>
 
-<script src="<?= e(url('assets/js/app.js')) ?>"></script>
+<script src="<?= e(url('assets/js/app.min.js?v=20261231')) ?>" defer></script>
 </body>
 </html>

@@ -57,9 +57,8 @@ $maxReg = !empty($topRegions) ? max($topRegions) : 1;
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="<?= e(url('assets/css/variables.css')) ?>">
-  <link rel="stylesheet" href="<?= e(url('assets/css/style.css')) ?>">
-  <link rel="stylesheet" href="<?= e(url('assets/css/dashboard.css')) ?>">
+  <link rel="stylesheet" href="<?= e(url('assets/css/main.min.css?v=20261231')) ?>">
+  <link rel="stylesheet" href="<?= e(url('assets/css/dashboard.min.css?v=20261231')) ?>">
 </head>
 <body class="dash-body">
 <div class="dash-shell">
@@ -239,6 +238,6 @@ $maxReg = !empty($topRegions) ? max($topRegions) : 1;
   </div>
 </div>
 
-<script src="<?= e(url('assets/js/app.js')) ?>"></script>
+<script src="<?= e(url('assets/js/app.min.js?v=20261231')) ?>" defer></script>
 </body>
 </html>

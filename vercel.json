@@ -4,25 +4,29 @@
       "runtime": "vercel-php@0.7.3"
     }
   },
-  "headers": [
+  "routes": [
     {
-      "source": "/assets/(.*)",
-      "headers": [
-        { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }
-      ]
+      "src": "^/robots\\.txt$",
+      "headers": { "Cache-Control": "public, max-age=86400" },
+      "dest": "/robots.txt"
     },
     {
-      "source": "/(robots\\.txt|llms\\.txt)",
-      "headers": [
-        { "key": "Cache-Control", "value": "public, max-age=86400" }
-      ]
+      "src": "^/llms\\.txt$",
+      "headers": { "Cache-Control": "public, max-age=86400" },
+      "dest": "/llms.txt"
+    },
+    {
+      "src": "^/assets/(.*)$",
+      "headers": { "Cache-Control": "public, max-age=31536000, immutable" },
+      "dest": "/assets/$1"
+    },
+    {
+      "src": "^/api/(.+\\.php)$",
+      "dest": "/api/$1"
+    },
+    {
+      "src": "^/(.*)",
+      "dest": "/api/router.php"
     }
-  ],
-  "routes": [
-    { "src": "^/robots\\.txt$", "dest": "/robots.txt" },
-    { "src": "^/llms\\.txt$", "dest": "/llms.txt" },
-    { "src": "^/assets/(.*)", "dest": "/assets/$1" },
-    { "src": "^/api/(.+\\.php)$", "dest": "/api/$1" },
-    { "src": "^/(.*)", "dest": "/api/router.php" }
   ]
 }

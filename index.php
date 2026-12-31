@@ -16,9 +16,9 @@ $regions = get_recipe_regions();
 $founders = savourly_founders();
 $initialBatch = array_slice($allRecipes, 0, 8);
 
-$isGuestPublic = !is_logged_in() && empty($_COOKIE['SAVOURLY_SESS']) && empty($_GET['lang']) && (getenv('VERCEL') !== false || env_val('VERCEL', '') !== '');
+$isGuestPublic = !is_logged_in() && empty($_COOKIE['SAVOURLY_SESS']) && empty($_GET['lang']);
 if ($isGuestPublic && !headers_sent()) {
-    header('Cache-Control: public, s-maxage=120, stale-while-revalidate=600');
+    header('Cache-Control: public, s-maxage=300, stale-while-revalidate=3600');
 }
 $monthlyPrice = $isGuestPublic ? PREMIUM_PRICE_MONTHLY : (int)get_setting('premium_price_monthly', (string)PREMIUM_PRICE_MONTHLY);
 $yearlyPrice = $isGuestPublic ? PREMIUM_PRICE_YEARLY : (int)get_setting('premium_price_yearly', (string)PREMIUM_PRICE_YEARLY);
@@ -223,7 +223,7 @@ $savedSet = array_flip($savedSlugs);
             <article class="recipe-card">
               <div class="recipe-thumb-wrap">
                 <a href="<?= e($rUrl) ?>">
-                  <img class="recipe-thumb" src="<?= e($r['image']) ?>" alt="<?= e($rTitle) ?>" width="400" height="300" loading="lazy">
+                  <img class="recipe-thumb" src="<?= e($r['image']) ?>" alt="<?= e($rTitle) ?>" width="400" height="300" loading="lazy" decoding="async">
                 </a>
                 <span class="recipe-cat-badge"><?= e($rCat) ?></span>
                 <button type="button" class="recipe-fav-btn <?= $isSaved ? 'saved' : '' ?>" data-fav-slug="<?= e($r['slug']) ?>" aria-label="Save <?= e($rTitle) ?> to favourites">
