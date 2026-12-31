@@ -304,7 +304,30 @@ function recipe_has_video(array $recipe): bool
     if (recipe_local_video_path((string)($recipe['slug'] ?? '')) !== null) {
         return true;
     }
-    return !empty($recipe['videoUrl']) && filter_var($recipe['videoUrl'], FILTER_VALIDATE_URL);
+    if (!empty($recipe['videoUrl']) && filter_var($recipe['videoUrl'], FILTER_VALIDATE_URL)) {
+        return true;
+    }
+    $cdnBase = rtrim(env_val('VIDEO_BASE_URL', ''), '/');
+    $cdnSlugs = [
+        'karachi-biryani',
+        'peshawari-chapli-kebab',
+        'lahori-chicken-karahi',
+        'punjabi-haleem',
+        'hyderabadi-biryani',
+        'peshawari-namkeen-gosht',
+        'bun-kebab-karachi-style',
+        'chicken-malai-tikka',
+    ];
+    return $cdnBase !== '' && in_array((string)($recipe['slug'] ?? ''), $cdnSlugs, true);
+}
+
+function recipe_cdn_video_url(string $slug): string
+{
+    $cdnBase = rtrim(env_val('VIDEO_BASE_URL', ''), '/');
+    if ($cdnBase === '') {
+        return '';
+    }
+    return $cdnBase . '/' . rawurlencode($slug) . '.mp4';
 }
 
 function get_recipe_categories(): array

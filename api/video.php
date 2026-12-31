@@ -97,8 +97,11 @@ if ($localFile !== null) {
     exit;
 }
 
-// 2. External video URL if assigned in Admin -> Recipes
+// 2. External video URL if assigned in Admin -> Recipes, or VIDEO_BASE_URL CDN
 $videoUrl = $recipe['videoUrl'] ?? '';
+if ($videoUrl === '' && recipe_has_video($recipe)) {
+    $videoUrl = recipe_cdn_video_url($recipe['slug']);
+}
 if ($videoUrl !== '' && filter_var($videoUrl, FILTER_VALIDATE_URL)) {
     header('Location: ' . $videoUrl);
     exit;

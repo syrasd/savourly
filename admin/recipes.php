@@ -24,6 +24,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         } elseif ($action === 'save_video' && $pdo) {
             $slug = trim((string)($_POST['slug'] ?? ''));
             $videoUrl = trim((string)($_POST['video_url'] ?? ''));
+            $chk = $pdo->prepare('SELECT id FROM recipes WHERE slug = :s LIMIT 1');
+            $chk->execute([':s' => $slug]);
+            if (!$chk->fetchColumn()) {
+                $rObj = find_recipe_by_slug($slug);
+                if ($rObj) {
+                    sync_recipes_to_db($pdo, [$rObj]);
+                }
+            }
             $stmt = $pdo->prepare('UPDATE recipes SET video_url = :v WHERE slug = :s');
             $stmt->execute([':v' => $videoUrl, ':s' => $slug]);
             $flash = "Updated video URL for {$slug}.";
