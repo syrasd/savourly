@@ -58,8 +58,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Naskh+Arabic:wght@400;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="<?= e(url('assets/css/main.min.css?v=20261231')) ?>">
-  <link rel="stylesheet" href="<?= e(url('assets/css/dashboard.min.css?v=20261231')) ?>">
+  <link rel="stylesheet" href="<?= e(url('assets/css/main.min.css?v=20261231b')) ?>">
+  <link rel="stylesheet" href="<?= e(url('assets/css/dashboard.min.css?v=20261231b')) ?>">
 </head>
 <body class="dash-body <?= $isRtl ? 'rtl' : '' ?>">
 <div class="dash-shell">
@@ -137,6 +137,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
   </div>
 </div>
 
-<script src="<?= e(url('assets/js/app.min.js?v=20261231')) ?>" defer></script>
+<script src="<?= e(url('assets/js/app.min.js?v=20261231b')) ?>" defer></script>
 </body>
 </html>

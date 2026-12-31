@@ -40,8 +40,7 @@ $displayDiff = translate_difficulty($recipe['difficulty'], $lang);
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Naskh+Arabic:wght@400;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="<?= e(url('assets/css/variables.css?v=20261224')) ?>">
-  <link rel="stylesheet" href="<?= e(url('assets/css/style.css?v=20261224')) ?>">
+  <link rel="stylesheet" href="<?= e(url('assets/css/main.min.css?v=20261231b')) ?>">
 </head>
 <body class="<?= $isRtl ? 'rtl' : '' ?>">
 <div class="site-frame">
@@ -153,6 +152,6 @@ $displayDiff = translate_difficulty($recipe['difficulty'], $lang);
 
   <?php require __DIR__ . '/includes/footer.php'; ?>
 </div>
-<script src="<?= e(url('assets/js/app.js?v=20261224')) ?>"></script>
+<script src="<?= e(url('assets/js/app.min.js?v=20261231b')) ?>"></script>
 </body>
 </html>
