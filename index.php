@@ -48,7 +48,7 @@ $savedSet = array_flip($savedSlugs);
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title><?= e(APP_NAME) ?> — <?= e(t('hero_title')) ?></title>
-  <meta name="description" content="Savourly brings together 346+ authentic Pakistani recipes from every region with English & Urdu support, smart ingredient search, and an AI culinary assistant.">
+  <meta name="description" content="AI Kitchen (powered by Savourly) brings together 346+ authentic Pakistani recipes with English & Urdu support, smart search, AI Cooking Mode, and culinary tools.">
   <link rel="preload" as="image" href="<?= e(url('assets/images/hero-karahi.jpg')) ?>" fetchpriority="high">
   <?php if ($isRtl): ?>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;600;700&display=optional" media="print" onload="this.media='all'">
@@ -65,11 +65,12 @@ $savedSet = array_flip($savedSlugs);
   <?php require __DIR__ . '/includes/navbar.php'; ?>
 
   <main>
-    <!-- 1. HERO SECTION -->
-    <section class="hero-section" id="home">
+    <!-- 1. HERO SECTION (Reference 1 Layout) -->
+    <section class="hero-section" id="home" style="min-height:auto;padding:clamp(32px,4.5vw,56px) 0;">
       <div class="container">
         <div class="hero-layout">
           <div class="hero-copy">
+            <span class="eyebrow"><?= $isRtl ? 'پاکستانی پکوان • اے آئی کچن' : 'PAKISTANI CUISINE' ?></span>
             <h1 class="hero-title">
               <?= e(t('hero_title')) ?><span class="accent-dot">.</span>
             </h1>
@@ -81,85 +82,105 @@ $savedSet = array_flip($savedSlugs);
                 <span class="cta-divider" aria-hidden="true"></span>
                 <span><?= e(t('hero_cta_label')) ?></span>
               </a>
-              <button type="button" class="btn btn-outline" id="heroAskAiBtn">
+              <button type="button" class="btn btn-dark" id="heroAskAiBtn">
                 <span><?= e(t('hero_cta_secondary')) ?></span>
               </button>
+              <a href="<?= e(url('ai_kitchen.php')) ?>" class="btn btn-outline">
+                <span><?= $isRtl ? '9 اے آئی ٹولز کھولیں' : 'Open AI Kitchen Tools' ?></span>
+              </a>
             </div>
           </div>
 
           <div class="hero-visual">
-            <img src="<?= e(url('assets/images/hero-karahi.jpg')) ?>" alt="Authentic Pakistani Karahi with Garlic Naan" width="800" height="600" fetchpriority="high" decoding="async" class="hero-photo">
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 2. ABOUT SAVOURLY -->
-    <section class="section section-alt" id="about">
-      <div class="container">
-        <div class="about-grid">
-          <div class="about-media">
-            <img src="<?= e(url('assets/images/featured-nihari.webp')) ?>" alt="Slow-cooked Classic Lahori Nihari" width="800" height="600" class="about-photo" loading="lazy">
-          </div>
-
-          <div>
-            <span class="eyebrow"><?= e(t('about_eyebrow')) ?></span>
-            <h2 class="section-title"><?= e(t('about_title')) ?></h2>
-            <p class="section-subtitle"><?= e(t('about_subtitle')) ?></p>
-
-            <div class="pillar-grid">
-              <div class="pillar-item">
-                <h3><?= e(t('pillar_1_t')) ?></h3>
-                <p><?= e(t('pillar_1_d')) ?></p>
+            <div style="text-align:center;">
+              <div class="hero-badge-pill">
+                <span>📖</span>
+                <span><?= $totalRecipes ?>+ <?= $isRtl ? 'ترکیبیں' : 'Recipes' ?></span>
               </div>
-              <div class="pillar-item">
-                <h3><?= e(t('pillar_2_t')) ?></h3>
-                <p><?= e(t('pillar_2_d')) ?></p>
-              </div>
-              <div class="pillar-item">
-                <h3><?= e(t('pillar_3_t')) ?></h3>
-                <p><?= e(t('pillar_3_d')) ?></p>
-              </div>
-              <div class="pillar-item">
-                <h3><?= e(t('pillar_4_t')) ?></h3>
-                <p><?= e(t('pillar_4_d')) ?></p>
-              </div>
+              <img src="<?= e(url('assets/images/hero-karahi.jpg')) ?>" alt="Authentic Pakistani Karahi with Garlic Naan" width="800" height="600" fetchpriority="high" decoding="async" class="hero-photo" style="border-radius:var(--radius-lg);">
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 3. HOW IT WORKS -->
-    <section class="section" id="how-it-works">
+    <!-- 2. FOUR FEATURE HIGHLIGHTS STRIP (Reference 1) -->
+    <section class="section-alt" id="about" style="padding:20px 0;">
       <div class="container">
-        <div class="section-header center">
-          <span class="eyebrow"><?= e(t('how_eyebrow')) ?></span>
-          <h2 class="section-title"><?= e(t('how_title')) ?></h2>
-          <p class="section-subtitle"><?= e(t('how_subtitle')) ?></p>
-        </div>
-
-        <div class="steps-grid">
-          <article class="step-card">
-            <div class="step-num">01</div>
-            <h3><?= e(t('step_1_t')) ?></h3>
-            <p><?= e(t('step_1_d')) ?></p>
-          </article>
-          <article class="step-card">
-            <div class="step-num">02</div>
-            <h3><?= e(t('step_2_t')) ?></h3>
-            <p><?= e(t('step_2_d')) ?></p>
-          </article>
-          <article class="step-card">
-            <div class="step-num">03</div>
-            <h3><?= e(t('step_3_t')) ?></h3>
-            <p><?= e(t('step_3_d')) ?></p>
-          </article>
+        <div class="feature-strip">
+          <div class="feature-strip-card">
+            <div class="feature-strip-icon" aria-hidden="true">📚</div>
+            <div>
+              <h3><?= e(t('pillar_1_t')) ?></h3>
+              <p><?= e(t('pillar_1_d')) ?></p>
+            </div>
+          </div>
+          <div class="feature-strip-card">
+            <div class="feature-strip-icon" aria-hidden="true">🌐</div>
+            <div>
+              <h3><?= e(t('pillar_2_t')) ?></h3>
+              <p><?= e(t('pillar_2_d')) ?></p>
+            </div>
+          </div>
+          <div class="feature-strip-card">
+            <div class="feature-strip-icon" aria-hidden="true">🔍</div>
+            <div>
+              <h3><?= e(t('pillar_3_t')) ?></h3>
+              <p><?= e(t('pillar_3_d')) ?></p>
+            </div>
+          </div>
+          <div class="feature-strip-card">
+            <div class="feature-strip-icon" aria-hidden="true">✨</div>
+            <div>
+              <h3><?= e(t('pillar_4_t')) ?></h3>
+              <p><?= e(t('pillar_4_d')) ?></p>
+            </div>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- 4. RECIPE EXPLORER -->
+    <!-- 3. FROM CRAVING TO DASTARKHWAN + MEET OUR FOUNDERS -->
+    <section class="section" id="how-it-works" style="padding:clamp(44px,5vw,72px) 0;">
+      <div class="container">
+        <div class="section-header" style="margin-bottom:28px;">
+          <span class="eyebrow"><?= e(t('how_eyebrow')) ?></span>
+          <h2 class="section-title" style="font-size:clamp(1.75rem,2.8vw,2.4rem);"><?= e(t('how_title')) ?></h2>
+        </div>
+
+        <div class="steps-founders-row">
+          <div class="steps-3-inline">
+            <article class="step-card" style="padding:24px;">
+              <div class="step-num" style="font-size:1.8rem;margin-bottom:10px;">01</div>
+              <h3><?= e(t('step_1_t')) ?></h3>
+              <p><?= e(t('step_1_d')) ?></p>
+            </article>
+            <article class="step-card" style="padding:24px;">
+              <div class="step-num" style="font-size:1.8rem;margin-bottom:10px;">02</div>
+              <h3><?= e(t('step_2_t')) ?></h3>
+              <p><?= e(t('step_2_d')) ?></p>
+            </article>
+            <article class="step-card" style="padding:24px;">
+              <div class="step-num" style="font-size:1.8rem;margin-bottom:10px;">03</div>
+              <h3><?= e(t('step_3_t')) ?></h3>
+              <p><?= e(t('step_3_d')) ?></p>
+            </article>
+          </div>
+
+          <aside class="step-card" style="padding:24px;background:var(--brand-primary-tint);border-color:var(--brand-border);display:flex;flex-direction:column;justify-content:space-between;">
+            <div>
+              <h3 style="margin-bottom:8px;"><?= $isRtl ? 'بانیان سے ملیں' : 'Meet Our Founders' ?></h3>
+              <p style="font-size:0.88rem;"><?= e(t('founders_subtitle')) ?></p>
+            </div>
+            <a href="#founders" class="recipe-view-link" style="margin-top:16px;display:inline-block;">
+              <?= $isRtl ? 'پیغام پڑھیں ←' : 'Read Founders Message →' ?>
+            </a>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. DISCOVER RECIPES EXPLORER -->
     <section class="section section-alt" id="recipes">
       <div class="container">
         <div class="section-header">
@@ -276,7 +297,7 @@ $savedSet = array_flip($savedSlugs);
       </div>
     </section>
 
-    <!-- 6. PRICING PLANS -->
+    <!-- 6. PRICING PLANS + CONTACT (Reference 1 Clean Layout) -->
     <section class="section section-alt" id="pricing">
       <div class="container">
         <div class="section-header center">
@@ -306,7 +327,7 @@ $savedSet = array_flip($savedSlugs);
           </article>
 
           <article class="plan-card premium">
-            <span class="plan-badge"><?= e(t('prem_badge')) ?></span>
+            <span class="plan-badge" style="background:#1c1410;"><?= e(t('prem_badge')) ?></span>
             <h3 class="plan-name"><?= e(t('prem_name')) ?></h3>
             <p class="section-subtitle"><?= e(t('prem_desc')) ?></p>
             <div class="plan-price">
@@ -314,13 +335,13 @@ $savedSet = array_flip($savedSlugs);
               <span class="plan-period"><?= $isRtl ? '/ ماہانہ (یا PKR ' . number_format($yearlyPrice) . '/سال)' : '/ month (or PKR ' . number_format($yearlyPrice) . '/yr)' ?></span>
             </div>
             <ul class="plan-features">
-              <li><span class="plan-check">✓</span> <span><?= e(t('prem_f1')) ?></span></li>
-              <li><span class="plan-check">✓</span> <span><strong><?= e(t('prem_f2')) ?></strong></span></li>
-              <li><span class="plan-check">✓</span> <span><?= e(t('prem_f3')) ?></span></li>
-              <li><span class="plan-check">✓</span> <span><?= e(t('prem_f4')) ?></span></li>
-              <li><span class="plan-check">✓</span> <span><?= e(t('prem_f5')) ?></span></li>
+              <li><span class="plan-check" style="color:#1c1410;">✓</span> <span><?= e(t('prem_f1')) ?></span></li>
+              <li><span class="plan-check" style="color:#1c1410;">✓</span> <span><strong><?= e(t('prem_f2')) ?></strong></span></li>
+              <li><span class="plan-check" style="color:#1c1410;">✓</span> <span><?= e(t('prem_f3')) ?></span></li>
+              <li><span class="plan-check" style="color:#1c1410;">✓</span> <span><?= e(t('prem_f4')) ?></span></li>
+              <li><span class="plan-check" style="color:#1c1410;">✓</span> <span><?= e(t('prem_f5')) ?></span></li>
             </ul>
-            <a href="<?= e(url('payment.php')) ?>" class="btn btn-primary btn-block">
+            <a href="<?= e(url('payment.php')) ?>" class="btn btn-dark btn-block">
               <?= e(t('prem_btn')) ?>
             </a>
           </article>
@@ -384,6 +405,6 @@ $savedSet = array_flip($savedSlugs);
   <?php require __DIR__ . '/includes/footer.php'; ?>
 </div>
 
-<script src="<?= e(url('assets/js/app.min.js?v=20261226b')) ?>" defer></script>
+<script src="<?= e(url('assets/js/app.min.js?v=20270102')) ?>" defer></script>
 </body>
 </html>

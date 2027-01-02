@@ -69,9 +69,9 @@ if (!is_dir($logDir)) {
 ini_set('error_log', $logDir . '/php_error.log');
 error_reporting($isDebug ? E_ALL : E_ALL & ~E_DEPRECATED & ~E_STRICT);
 
-define('APP_NAME', env_val('APP_NAME', 'Savourly'));
+define('APP_NAME', env_val('APP_NAME', 'AI Kitchen'));
 define('APP_ENV', env_val('APP_ENV', 'development'));
-define('APP_BRAND_COLOR', '#b91422');
+define('APP_BRAND_COLOR', '#d96b27');
 define('RECIPES_API_URL', env_val('RECIPES_API_URL', 'https://pakistani.recipes/api/recipes.json'));
 define('PREMIUM_PRICE_MONTHLY', (int)env_val('PREMIUM_PRICE_MONTHLY', '499'));
 define('PREMIUM_PRICE_YEARLY', (int)env_val('PREMIUM_PRICE_YEARLY', '4499'));

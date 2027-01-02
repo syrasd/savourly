@@ -220,7 +220,7 @@ function translations(): array
             'stat_languages' => 'LANGUAGES',
             'hero_cta_price' => '346+ Dishes',
             'hero_cta_label' => 'EXPLORE RECIPES',
-            'hero_cta_secondary' => 'Ask Savourly AI',
+            'hero_cta_secondary' => 'Ask AI Kitchen',
 
             'about_eyebrow' => 'About Savourly',
             'about_badge' => 'Live Pakistani Recipes',
@@ -392,7 +392,7 @@ function translations(): array
             'stat_languages' => 'زبانیں',
             'hero_cta_price' => '346+ پکوان',
             'hero_cta_label' => 'ترکیبیں دیکھیں',
-            'hero_cta_secondary' => 'سیورلی اے آئی سے پوچھیں',
+            'hero_cta_secondary' => 'اے آئی کچن سے پوچھیں',
 
             'about_eyebrow' => 'سیورلی کا تعارف',
             'about_badge' => 'لائیو پاکستانی ترکیبیں',

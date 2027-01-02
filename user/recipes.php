@@ -38,8 +38,8 @@ if ($pdo && $u) {
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Naskh+Arabic:wght@400;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="<?= e(url('assets/css/main.min.css?v=20261231b')) ?>">
-  <link rel="stylesheet" href="<?= e(url('assets/css/dashboard.min.css?v=20261231b')) ?>">
+  <link rel="stylesheet" href="<?= e(url('assets/css/main.min.css?v=20270102')) ?>">
+  <link rel="stylesheet" href="<?= e(url('assets/css/dashboard.min.css?v=20270102')) ?>">
 </head>
 <body class="dash-body <?= $isRtl ? 'rtl' : '' ?>">
 <div class="dash-shell">
@@ -104,6 +104,6 @@ if ($pdo && $u) {
   </div>
 </div>
 
-<script src="<?= e(url('assets/js/app.min.js?v=20261231b')) ?>" defer></script>
+<script src="<?= e(url('assets/js/app.min.js?v=20270102')) ?>" defer></script>
 </body>
 </html>

@@ -3,7 +3,7 @@ declare(strict_types=1);
 $activePage = $activePage ?? 'dashboard';
 $u = current_user();
 ?>
-<aside class="dash-sidebar" id="dashSidebar" aria-label="User menu">
+<aside class="dash-sidebar" id="dashSidebar" aria-label="My Kitchen menu">
   <a href="<?= e(url('index.php')) ?>" class="dash-brand">
     <span class="brand-icon" aria-hidden="true">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -12,12 +12,11 @@ $u = current_user();
       </svg>
     </span>
     <div>
-      <div class="brand-wordmark" style="font-size:1.25rem;"><?= e(APP_NAME) ?></div>
+      <div class="brand-wordmark" style="font-size:1.18rem;"><?= e(APP_NAME) ?></div>
       <span class="dash-brand-badge"><?= e(($u['plan'] ?? 'free') === 'premium' ? 'Premium' : 'Free Plan') ?></span>
     </div>
   </a>
 
-  <!-- Exact 5-option sidebar menu per project plan -->
   <ul class="dash-nav">
     <li>
       <a href="<?= e(url('user/dashboard.php')) ?>" class="<?= $activePage === 'dashboard' ? 'active' : '' ?>">
@@ -26,12 +25,17 @@ $u = current_user();
     </li>
     <li>
       <a href="<?= e(url('user/recipes.php')) ?>" class="<?= $activePage === 'recipes' ? 'active' : '' ?>">
-        <span>🍛</span> <span><?= e(t('menu_recipes')) ?></span>
+        <span>📖</span> <span><?= e(t('menu_recipes')) ?></span>
       </a>
     </li>
     <li>
       <a href="<?= e(url('user/favourites.php')) ?>" class="<?= $activePage === 'favourites' ? 'active' : '' ?>">
         <span>❤️</span> <span><?= e(t('menu_favourites')) ?></span>
+      </a>
+    </li>
+    <li>
+      <a href="<?= e(url('ai_kitchen.php')) ?>" class="<?= $activePage === 'ai_kitchen' ? 'active' : '' ?>">
+        <span>✨</span> <span><?= current_lang() === 'ur' ? 'اے آئی کچن ٹولز' : 'AI Kitchen Tools' ?></span>
       </a>
     </li>
     <li>

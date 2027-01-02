@@ -2,7 +2,6 @@
 declare(strict_types=1);
 
 $activeLang = current_lang();
-$toggleLang = $activeLang === 'ur' ? 'en' : 'ur';
 $user = current_user();
 $isHome = basename($_SERVER['PHP_SELF'] ?? '') === 'index.php';
 $anchorPrefix = $isHome ? '' : url('index.php');
@@ -11,7 +10,7 @@ $anchorPrefix = $isHome ? '' : url('index.php');
   <nav class="nav-bar" aria-label="Primary navigation">
     <a href="<?= e(url('index.php')) ?>" class="brand-link" aria-label="<?= e(APP_NAME) ?> Home">
       <span class="brand-icon" aria-hidden="true">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <path d="M2 17h20"></path>
           <path d="M12 4a2 2 0 0 1 2 2c3.86 1 6 4.1 6 8H4c0-3.9 2.14-7 6-8a2 2 0 0 1 2-2Z"></path>
           <path d="M5 20h14"></path>
@@ -28,6 +27,7 @@ $anchorPrefix = $isHome ? '' : url('index.php');
       <li><a href="<?= e($anchorPrefix . '#founders') ?>"><?= e(t('nav_founders')) ?></a></li>
       <li><a href="<?= e($anchorPrefix . '#pricing') ?>"><?= e(t('nav_pricing')) ?></a></li>
       <li><a href="<?= e($anchorPrefix . '#contact') ?>"><?= e(t('nav_contact')) ?></a></li>
+      <li><a href="<?= e(url('ai_kitchen.php')) ?>"><?= $activeLang === 'ur' ? 'اے آئی کچن' : 'AI Tools' ?></a></li>
     </ul>
 
     <div class="nav-actions">
@@ -37,15 +37,12 @@ $anchorPrefix = $isHome ? '' : url('index.php');
       </div>
 
       <?php if ($user): ?>
-        <a href="<?= e(is_admin() ? url('admin/index.php') : url('user/dashboard.php')) ?>" class="nav-login-pill">
+        <a href="<?= e(is_admin() ? url('admin/index.php') : url('user/dashboard.php')) ?>" class="nav-signup-pill">
           <span><?= e(is_admin() ? t('admin_panel') : t('dashboard')) ?></span>
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
         </a>
       <?php else: ?>
-        <a href="<?= e(url('auth/login.php')) ?>" class="nav-login-pill">
-          <span><?= e(t('login_signup')) ?></span>
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
-        </a>
+        <a href="<?= e(url('auth/login.php')) ?>" class="nav-login-pill"><?= e(t('login_btn')) ?></a>
+        <a href="<?= e(url('auth/register.php')) ?>" class="nav-signup-pill"><?= e($activeLang === 'ur' ? 'سائن اپ' : 'Sign up') ?></a>
       <?php endif; ?>
 
       <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Menu" aria-expanded="false">
@@ -62,7 +59,8 @@ $anchorPrefix = $isHome ? '' : url('index.php');
     <a href="<?= e($anchorPrefix . '#founders') ?>"><?= e(t('nav_founders')) ?></a>
     <a href="<?= e($anchorPrefix . '#pricing') ?>"><?= e(t('nav_pricing')) ?></a>
     <a href="<?= e($anchorPrefix . '#contact') ?>"><?= e(t('nav_contact')) ?></a>
-    <a href="<?= e(url('payment.php')) ?>">Go Premium / Payment</a>
+    <a href="<?= e(url('ai_kitchen.php')) ?>"><?= $activeLang === 'ur' ? 'اے آئی کچن ٹولز' : 'AI Kitchen Tools' ?></a>
+    <a href="<?= e(url('payment.php')) ?>"><?= e(t('premium_payment_link')) ?></a>
     <?php if ($user): ?>
       <a href="<?= e(is_admin() ? url('admin/index.php') : url('user/dashboard.php')) ?>" class="btn btn-primary btn-sm"><?= e(is_admin() ? t('admin_panel') : t('dashboard')) ?></a>
     <?php else: ?>

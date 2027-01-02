@@ -223,6 +223,95 @@ function find_best_named_recipe(string $msgL): ?array
     return $bestScore >= 12 ? $best : null;
 }
 
+/**
+ * Admin-only Read-Only Payment & Membership Report Handler.
+ * Enforces server-side is_admin() strictly; never trusts claims in chat text.
+ */
+function admin_payment_membership_report(string $msgL, bool $useUrdu): ?string
+{
+    $isReportQuery = (bool)preg_match(
+        '/\b(paid|pending\s+payments?|failed\s+payments?|rejected\s+payments?|active\s+premium|expired\s+premium|free\s+users?|membership\s+expir|payment\s+records?|all\s+payments?|show\s+payments?|how\s+many\s+users\s+have\s+paid)\b|پیمنٹ\s*ریکارڈ|پینڈنگ\s*پیمنٹ|پریمیم\s*ممبرز/iu',
+        $msgL
+    );
+    if (!$isReportQuery) {
+        return null;
+    }
+
+    if (!is_admin()) {
+        return $useUrdu
+            ? "معذرت، یہ معلومات صرف ایڈمن کے لیے ہیں۔ میں ترکیبوں اور کھانا پکانے میں آپ کی مدد کر سکتا ہوں۔"
+            : "Sorry, yeh information sirf admin ke liye hai. Main recipes aur cooking mein aap ki madad kar sakta hoon.";
+    }
+
+    try {
+        $pdo = db();
+        $activePremium = (int)$pdo->query("SELECT COUNT(*) FROM users WHERE role = 'user' AND plan = 'premium' AND (plan_expires_at IS NULL OR plan_expires_at > NOW())")->fetchColumn();
+        $expiredPremium = (int)$pdo->query("SELECT COUNT(*) FROM users WHERE role = 'user' AND plan = 'premium' AND plan_expires_at IS NOT NULL AND plan_expires_at <= NOW()")->fetchColumn();
+        $freeUsers = (int)$pdo->query("SELECT COUNT(*) FROM users WHERE role = 'user' AND plan = 'free'")->fetchColumn();
+        $paidUsers = (int)$pdo->query("SELECT COUNT(DISTINCT user_id) FROM payments WHERE status = 'approved'")->fetchColumn();
+        $pendingCount = (int)$pdo->query("SELECT COUNT(*) FROM payments WHERE status = 'pending'")->fetchColumn();
+        $rejectedCount = (int)$pdo->query("SELECT COUNT(*) FROM payments WHERE status = 'rejected'")->fetchColumn();
+
+        $summary = "**Admin Read-Only Report (Verified DB Records)**\n"
+            . "- **Active Premium Members:** {$activePremium} (Expired: {$expiredPremium})\n"
+            . "- **Registered Free Users:** {$freeUsers}\n"
+            . "- **Users with Approved Payments:** {$paidUsers}\n"
+            . "- **Pending Payments:** {$pendingCount} | **Rejected/Failed:** {$rejectedCount}\n\n";
+
+        if (str_contains($msgL, 'free')) {
+            $rows = $pdo->query("SELECT name, email, plan, created_at FROM users WHERE role = 'user' AND plan = 'free' ORDER BY id DESC LIMIT 15")->fetchAll();
+            if (!$rows) {
+                return $summary . 'No registered Free users found.';
+            }
+            $tbl = "| Name | Email | Plan | Joined |\n|---|---|---|---|\n";
+            foreach ($rows as $r) {
+                $tbl .= "| {$r['name']} | {$r['email']} | {$r['plan']} | {$r['created_at']} |\n";
+            }
+            return $summary . $tbl;
+        }
+
+        if (str_contains($msgL, 'expir') || str_contains($msgL, 'active premium')) {
+            $rows = $pdo->query("SELECT name, email, plan, plan_expires_at FROM users WHERE role = 'user' AND plan = 'premium' ORDER BY plan_expires_at ASC LIMIT 15")->fetchAll();
+            if (!$rows) {
+                return $summary . 'No Premium user records found.';
+            }
+            $tbl = "| Name | Email | Plan | Expiry |\n|---|---|---|---|\n";
+            foreach ($rows as $r) {
+                $exp = $r['plan_expires_at'] ?: 'Lifetime / Not set';
+                $tbl .= "| {$r['name']} | {$r['email']} | {$r['plan']} | {$exp} |\n";
+            }
+            return $summary . $tbl;
+        }
+
+        $statusFilter = '';
+        if (str_contains($msgL, 'pending')) {
+            $statusFilter = "WHERE p.status = 'pending'";
+        } elseif (str_contains($msgL, 'failed') || str_contains($msgL, 'rejected')) {
+            $statusFilter = "WHERE p.status = 'rejected'";
+        } elseif (str_contains($msgL, 'paid') || str_contains($msgL, 'approved')) {
+            $statusFilter = "WHERE p.status = 'approved'";
+        }
+
+        $sql = "SELECT u.name, u.email, p.plan_type, p.amount_pkr, p.status, p.created_at, u.plan_expires_at
+                FROM payments p
+                JOIN users u ON u.id = p.user_id
+                {$statusFilter}
+                ORDER BY p.id DESC LIMIT 15";
+        $rows = $pdo->query($sql)->fetchAll();
+        if (!$rows) {
+            return $summary . 'No matching payment records found.';
+        }
+        $tbl = "| Name | Email | Plan | Amount | Payment Status | Payment Date | Expiry |\n|---|---|---|---|---|---|---|\n";
+        foreach ($rows as $r) {
+            $exp = $r['plan_expires_at'] ?: 'N/A';
+            $tbl .= "| {$r['name']} | {$r['email']} | {$r['plan_type']} | PKR {$r['amount_pkr']} | {$r['status']} | {$r['created_at']} | {$exp} |\n";
+        }
+        return $summary . $tbl;
+    } catch (Throwable $e) {
+        return 'Unable to fetch admin payment report right now.';
+    }
+}
+
 function savourly_ai_respond(string $message, string $lang = 'en', ?int $userId = null): array
 {
     $analysis = analyze_user_question($message);
@@ -232,14 +321,20 @@ function savourly_ai_respond(string $message, string $lang = 'en', ?int $userId 
     $useUrdu = ($lang === 'ur') || $analysis['isUrdu'];
     $outLang = $useUrdu ? 'ur' : 'en';
 
+    // 0. Admin-only read-only payment & membership report check (strict server-side role check)
+    $adminReport = admin_payment_membership_report($msgL, $useUrdu);
+    if ($adminReport !== null) {
+        return log_and_return_ai($userId, $msg, $adminReport, is_admin() ? 'admin_report' : 'admin_denied', 'local_rag', [], $outLang);
+    }
+
     // 1. Greeting check
     $greetings = ['hi', 'hello', 'hey', 'salam', 'assalam', 'aoa', 'slm', 'السلام', 'سلام', 'ہیلو'];
     if (mb_strlen($msgL, 'UTF-8') <= 24) {
         foreach ($greetings as $g) {
             if (str_contains($msgL, $g)) {
                 $reply = $useUrdu
-                    ? "وعلیکم السلام! میں **سیورلی اے آئی** ہوں۔ مجھ سے کسی بھی پاکستانی پکوان کے اجزاء، پکانے کا طریقہ، پلانز، ادائیگی کے طریقے، یا بانیان کے بارے میں کوئی بھی سوال پوچھیں!"
-                    : "Assalam-o-Alaikum! I'm **Savourly AI**. Ask me anything — from exact ingredients & steps for a dish (e.g., *\"How to make Karachi Biryani?\"*) to filtered ideas (*\"easy dessert\"*), or questions about **Pricing, Payments, Founders, or Admin Panel**!";
+                    ? "وعلیکم السلام! میں **اے آئی کچن (AI Kitchen)** کا اسسٹنٹ ہوں۔ آپ مجھ سے کسی بھی پاکستانی پکوان کے اجزاء، پکانے کا طریقہ، اے آئی ٹولز، پلانز یا واٹس ایپ پیمنٹ کے بارے میں پوچھ سکتے ہیں!"
+                    : "Assalam-o-Alaikum! I'm **AI Kitchen** (powered by Savourly). Ask me anything — from exact ingredients & steps for a dish (e.g., *\"How to make Karachi Biryani?\"*) to filtered ideas (*\"easy dessert\"*), or try our **9 AI Kitchen Tools**!";
                 return log_and_return_ai($userId, $msg, $reply, 'greeting', 'local_rag', [], $outLang);
             }
         }
@@ -249,8 +344,8 @@ function savourly_ai_respond(string $message, string $lang = 'en', ?int $userId 
     foreach ($kb['off_topic_keywords'] ?? [] as $bad) {
         if (str_contains($msgL, $bad)) {
             $reply = $useUrdu
-                ? "معذرت، میں صرف **سیورلی ویب سائٹ** اور **پاکستانی کھانوں / ترکیبوں** کے متعلق سوالات کا جواب دے سکتا ہوں۔"
-                : "I'm sorry — I am trained specifically for **Savourly** and **Pakistani cuisine**. Please ask me about Pakistani dishes, ingredients, cooking steps, plans, payments, or website features.";
+                ? "معذرت، میں صرف **اے آئی کچن (AI Kitchen)** اور **پاکستانی کھانوں / ترکیبوں** کے متعلق سوالات کا جواب دے سکتا ہوں۔ براہِ کرم آپ کھانے یا پلانز کے بارے میں پوچھیں۔"
+                : "I'm sorry — I am trained specifically for **AI Kitchen** and **Pakistani cuisine**. Please ask me about Pakistani dishes, ingredients, cooking steps, AI Kitchen tools, plans, or payments.";
             return log_and_return_ai($userId, $msg, $reply, 'off_topic', 'local_rag', [], $outLang);
         }
     }
@@ -371,8 +466,8 @@ function savourly_ai_respond(string $message, string $lang = 'en', ?int $userId 
 
     // 10. Helpful fallback
     $reply = $useUrdu
-        ? "میں سیورلی اور پاکستانی کھانوں کے بارے میں ہر سوال کا جواب دے سکتا ہوں! مثال کے طور پر پوچھیں:\n• *\"کراچی بریانی کے اجزاء اور طریقہ بتائیں\"*\n• *\"آسان میٹھے کی ترکیب دکھائیں\"*\n• *\"پریمیم پلان اور ادائیگی کے طریقے کیا ہیں؟\"*\n• *\"سیورلی کے بانیان کون ہیں؟\"*"
-        : "I can answer anything about **Savourly** or **Pakistani cooking**! Try asking:\n• *\"How to make Karachi Biryani?\"*\n• *\"Show me an easy dessert recipe\"*\n• *\"How many regions and recipes are on Savourly?\"*\n• *\"What are the payment options for Premium?\"*";
+        ? "میں **اے آئی کچن** اور پاکستانی کھانوں کے بارے میں آپ کے ہر سوال کا جواب دے سکتا ہوں! مثال کے طور پر پوچھیں:\n• *\"کراچی بریانی کے اجزاء اور طریقہ بتائیں\"*\n• *\"آسان میٹھے کی ترکیب دکھائیں\"*\n• *\"پریمیم پلان اور واٹس ایپ پیمنٹ کیسے کام کرتی ہے؟\"*\n• *\"اے آئی کچن کے 9 ٹولز کون سے ہیں؟\"*"
+        : "I can answer anything about **AI Kitchen** or **Pakistani cooking**! Try asking:\n• *\"How to make Karachi Biryani?\"*\n• *\"Show me an easy dessert recipe\"*\n• *\"What are the 9 AI Kitchen tools?\"*\n• *\"What are the payment options for Premium?\"*";
     return log_and_return_ai($userId, $msg, $reply, 'fallback', 'local_rag', [], $outLang);
 }
 
